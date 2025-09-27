@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment KOMANG</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: monospace;
+      text-align: center;
+      background-color: #87ceeb;
+      background-image: linear-gradient(45deg, #add8e6 25%, transparent 25%),
+                        linear-gradient(-45deg, #add8e6 25%, transparent 25%),
+                        linear-gradient(45deg, transparent 75%, #add8e6 75%),
+                        linear-gradient(-45deg, transparent 75%, #add8e6 75%);
+      background-size: 40px 40px;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Halaman loading */
+    #loading-screen {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-color: #87ceeb;
+      background-image: linear-gradient(45deg, #add8e6 25%, transparent 25%),
+                        linear-gradient(-45deg, #add8e6 25%, transparent 25%),
+                        linear-gradient(45deg, transparent 75%, #add8e6 75%),
+                        linear-gradient(-45deg, transparent 75%, #add8e6 75%);
+      background-size: 40px 40px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+    .loading-text {
+      font-size: 28px;
+      font-weight: bold;
+      animation: blink 1s infinite;
+    }
+    @keyframes blink {
+      0%, 50%, 100% { opacity: 1; }
+      25%, 75% { opacity: 0; }
+    }
+
+    /* Box utama */
+    .box {
+      background: #fff;
+      border: 3px solid #000;
+      padding: 25px;
+      max-width: 340px;
+      border-radius: 0;
+      box-shadow: 4px 4px 0 #000;
+      display: none; /* awalnya hidden */
+    }
+    h1 {
+      font-size: 26px;
+      color: #000;
+      margin-bottom: 20px;
+    }
+    .number {
+      font-size: 20px;
+      background: #d0f0ff;
+      padding: 10px;
+      border: 2px solid #000;
+      cursor: pointer;
+      margin: 15px 0;
+      box-shadow: 2px 2px 0 #000;
+    }
+    .number:hover {
+      background: #a0e0ff;
+    }
+    button {
+      border: 2px solid #000;
+      padding: 10px 15px;
+      margin: 10px 0;
+      font-size: 18px;
+      cursor: pointer;
+      font-family: monospace;
+      color: #fff;
+      width: 100%;
+      box-shadow: 2px 2px 0 #000;
+    }
+    .wa {
+      background: #25d366;
+    }
+    .wa:hover {
+      background: #1da851;
+    }
+    p.note {
+      font-size: 14px;
+      margin-top: 15px;
+      color: #000;
+    }
+  </style>
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="loading-text">LOADING...</div>
+  </div>
+
+  <!-- Konten utama -->
+  <div class="box" id="main-content">
+    <h1>PAYMENT KOMANG</h1>
+
+    <p>Nomor DANA:</p>
+    <div class="number" onclick="copyNumber()">081529753782</div>
+    <p>Klik nomor untuk salin</p>
+
+    <p class="note">Kirim serta bukti TF nya ya</p>
+    <button class="wa" onclick="window.location.href='https://wa.me/6285808408009'">
+      WhatsApp Komang
+    </button>
+  </div>
+
+  <script>
+    // Loading 3 detik
+    setTimeout(() => {
+      document.getElementById("loading-screen").style.display = "none";
+      document.getElementById("main-content").style.display = "block";
+    }, 3000);
+
+    // Copy nomor
+    function copyNumber() {
+      navigator.clipboard.writeText("081529753782");
+      alert("NOMOR DANA TELAH DISALIN!");
+    }
+  </script>
+</body>
+</html>
